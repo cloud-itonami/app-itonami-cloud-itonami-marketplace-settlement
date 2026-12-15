@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-marketpl-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiMarketplaceSet",
+  "ontologySha256": "8ee4ac59aa5110e7ee10f561d27467ab64ac7471389be8f7eb729da5ac928213",
+  "ontologyMetadataSha256": "996f324b1d9b6df117fc9535bcd895bf1619f930b0a65fe4801948757c530034",
+  "sdkTreeSha256": "57987d567e6a58d102e7632470a233ad9d40a9cf8059bb7e23bf2b268ae9a7cf",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "927bdb661ca6e2da57a4eb03f2208ff0a5f7adad063126845f4b41942ea2612e"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "611a12312890e1587a4da05669d30bbf11ef8ac6e656cf9eec3b1ca8ab33b96d"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "92ed3bc8c52b946c0db783287d640546dd4837510e04a1bb493e838dfcafc666"
+    },
+    {
+      "path": "sdk/ontology/actions/activateSettlementGovernor.ts",
+      "sha256": "1252877ee63d0e220731a7c5cad8103c96435a74c998973e018453d6f3f24f41"
+    },
+    {
+      "path": "sdk/ontology/actions/advanceSettlementPhase.ts",
+      "sha256": "0a1091d4fadba825c7ff031f17f7c6d3a1f37e33249d3af7238d2fba49991cc8"
+    },
+    {
+      "path": "sdk/ontology/actions/computePayoutAllocation.ts",
+      "sha256": "f1a997827010801afdb6d41cc931df510be4a46f179765084f8bff8087e71dfe"
+    },
+    {
+      "path": "sdk/ontology/actions/registerSettlementRail.ts",
+      "sha256": "0b783ae9d544f5407bcaf5e8115c3b7430fc4a78e9233554fa425be40681affa"
+    },
+    {
+      "path": "sdk/ontology/actions/releaseSellerPayout.ts",
+      "sha256": "7c58540a67950f80e0777f55fda0727c8c68b277865d1b0180c70e3bd2364c54"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "5a9a51b1f66bf7701a881c0f983c897e30300ea4128a93b0445b8e223d865a72"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "ae7eb742a8894e52460d52f901c6ede0003653465a6ae3562940ca4a7bd0695a"
+    },
+    {
+      "path": "sdk/ontology/objects/MarketplaceOrder.ts",
+      "sha256": "4a6cab2e4b961235904f11f8cb62152472632287e9d077c68d86822f53528efc"
+    },
+    {
+      "path": "sdk/ontology/objects/SellerPayout.ts",
+      "sha256": "8b56d5092c6dd13c035170842bc1601724517304217cdbc2baefa40b001062c2"
+    },
+    {
+      "path": "sdk/ontology/objects/SettlementAdvisor.ts",
+      "sha256": "bc4eadc75ed746a0ea54d41ed89de3c34c654298e233c4217f9341a9dd53245c"
+    },
+    {
+      "path": "sdk/ontology/objects/SettlementGovernor.ts",
+      "sha256": "4a0065df799debe6b5a1efba4b8f08b91396d282e942094bf7ed07ca8da13f13"
+    },
+    {
+      "path": "sdk/ontology/objects/SettlementPhase.ts",
+      "sha256": "5e320e6cb280f436496be6b3a788ff38e920ac9ae065833a00716f905c5ea6f3"
+    },
+    {
+      "path": "sdk/ontology/objects/SettlementRail.ts",
+      "sha256": "ec904d6bdeb161b82b0549028d5d5c3fdff88ceb78df0745fa187484c4ff9639"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}

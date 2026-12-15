@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-marketplace-settlement
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.marketplacesettlement.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-marketplace-settlement")
+  (:iri-base "https://itonami.cloud/ns/marketplace-settlement#")
+
+  (class :marketplace-settlement/MarketplaceOrder
+    (:extends [:kotoba/Resource])
+    (:implements [:marketplace-settlement/DomainGovernedArtifact])
+    (:primary-key :marketplace-settlement/entityId)
+    (:required [:marketplace-settlement/entityId :marketplace-settlement/buyerId :marketplace-settlement/totalAmount :marketplace-settlement/currencyCode :marketplace-settlement/placedAt :marketplace-settlement/isSettled])
+    (:invariant "No actor in this ontology holds funds or signing keys; all payout computation is advisory and non-custodial.")
+    (:meaning "Invariant enforcer"))
+
+  (class :marketplace-settlement/SellerPayout
+    (:extends [:kotoba/Resource])
+    (:implements [:marketplace-settlement/DomainGovernedArtifact])
+    (:primary-key :marketplace-settlement/entityId)
+    (:required [:marketplace-settlement/entityId :marketplace-settlement/sellerId :marketplace-settlement/payoutAmount :marketplace-settlement/commissionRate :marketplace-settlement/computedAt :marketplace-settlement/isReleased])
+    (:invariant "A single buyer payment must be deterministically split into N seller payouts with no residual amount unallocated.")
+    (:meaning "Domain concept"))
+
+  (class :marketplace-settlement/SettlementPhase
+    (:extends [:kotoba/Resource])
+    (:implements [:marketplace-settlement/DomainGovernedArtifact])
+    (:primary-key :marketplace-settlement/entityId)
+    (:required [:marketplace-settlement/entityId :marketplace-settlement/phaseName :marketplace-settlement/startedAt :marketplace-settlement/completedAt :marketplace-settlement/isActive])
+    (:invariant "Settlement phases must transition strictly in order as governed by the SettlementGovernor; no phase may be skipped or reversed.")
+    (:meaning "Lifecycle controller"))
+
+  (class :marketplace-settlement/SettlementRail
+    (:extends [:kotoba/Resource])
+    (:implements [:marketplace-settlement/DomainGovernedArtifact])
+    (:primary-key :marketplace-settlement/entityId)
+    (:required [:marketplace-settlement/entityId :marketplace-settlement/railName :marketplace-settlement/endpointUrl :marketplace-settlement/isEnabled :marketplace-settlement/lastHealthCheck])
+    (:invariant "Each SettlementRail operates independently; failure of one rail must not affect the integrity of other payout allocations.")
+    (:meaning "Boundary concept"))
+
+  (class :marketplace-settlement/SettlementAdvisor
+    (:extends [:kotoba/Resource])
+    (:implements [:marketplace-settlement/DomainGovernedArtifact])
+    (:primary-key :marketplace-settlement/entityId)
+    (:required [:marketplace-settlement/entityId :marketplace-settlement/advisorVersion :marketplace-settlement/lastRunAt :marketplace-settlement/isOperational])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "The LangGraph StateGraph node that computes allocation logic and proposes payout splits."))
+
+  (class :marketplace-settlement/SettlementGovernor
+    (:extends [:kotoba/Resource])
+    (:implements [:marketplace-settlement/DomainGovernedArtifact])
+    (:primary-key :marketplace-settlement/entityId)
+    (:required [:marketplace-settlement/entityId :marketplace-settlement/governorVersion :marketplace-settlement/lastDecisionAt :marketplace-settlement/isEnforcing])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "The LangGraph StateGraph node that governs phase transitions and enforces settlement invariants."))
+
+  (relation :marketplace-settlement/orderContainsPayout
+    (:from :marketplace-settlement/MarketplaceOrder)
+    (:to :marketplace-settlement/SellerPayout)
+    (:foreign-key :marketplace-settlement/entityId))
+
+  (relation :marketplace-settlement/payoutRoutesViaRail
+    (:from :marketplace-settlement/SellerPayout)
+    (:to :marketplace-settlement/SettlementRail)
+    (:foreign-key :marketplace-settlement/entityId))
+
+  (relation :marketplace-settlement/governorOverseesPhase
+    (:from :marketplace-settlement/SettlementGovernor)
+    (:to :marketplace-settlement/SettlementPhase)
+    (:foreign-key :marketplace-settlement/entityId))
+
+  (relation :marketplace-settlement/advisorProposesForOrder
+    (:from :marketplace-settlement/SettlementAdvisor)
+    (:to :marketplace-settlement/MarketplaceOrder)
+    (:foreign-key :marketplace-settlement/entityId))
+
+  (relation :marketplace-settlement/phaseContainsPayout
+    (:from :marketplace-settlement/SettlementPhase)
+    (:to :marketplace-settlement/SellerPayout)
+    (:foreign-key :marketplace-settlement/entityId))
+
+  (action :marketplace-settlement/compute-payout-allocation
+    (:target :marketplace-settlement/SellerPayout)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Trigger the SettlementAdvisor to compute a payout split for a marketplace order across all sellers."))
+
+  (action :marketplace-settlement/advance-settlement-phase
+    (:target :marketplace-settlement/SettlementPhase)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Request the SettlementGovernor to transition the current settlement phase to the next stage."))
+
+  (action :marketplace-settlement/release-seller-payout
+    (:target :marketplace-settlement/SellerPayout)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Mark a computed payout as released for downstream payment rail execution."))
+
+  (action :marketplace-settlement/register-settlement-rail
+    (:target :marketplace-settlement/SettlementRail)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Register a new settlement rail adapter endpoint for routing payout instructions."))
+
+  (action :marketplace-settlement/activate-settlement-governor
+    (:target :marketplace-settlement/SettlementGovernor)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Enable the SettlementGovernor to begin enforcing settlement invariants on active phases."))
+
+)
