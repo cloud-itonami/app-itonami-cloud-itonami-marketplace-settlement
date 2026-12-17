@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,319 +34,327 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-cloud-itonami-marketplace-settlement under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.BunruiTaikeiScheme",
+  displayName: "Bunrui Taikei Scheme",
+  pluralDisplayName: "Bunrui Taikei Schemes",
+  primaryKeyPropertyApiName: "schemeId",
+  titlePropertyApiName: "schemeId",
+  properties: [
+    { apiName: "schemeId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
 
-export const objMarketplaceOrder = defineObject({
-  apiName: "MarketplaceOrder",
-  displayName: "Marketplace Order",
-  pluralDisplayName: "Marketplace Orders",
-  description: "A buyer basket containing line items belonging to different sellers, requiring multi-party settlement.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
+export const objMarketplaceSettlementSchemeEntry = defineObject({
+  apiName: "MarketplaceSettlementSchemeEntry",
+  displayName: "MARKETPLACE-SETTLEMENT Scheme Entry",
+  pluralDisplayName: "MARKETPLACE-SETTLEMENT Scheme Entrys",
+  description: "Confirmed canonical scheme entry aligned to oac.BunruiTaikeiScheme (MARKETPLACE-SETTLEMENT).",
+  primaryKeyPropertyApiName: "schemeEntryId",
+  titlePropertyApiName: "schemeEntryId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    entityId: str(),
-    buyerId: str(),
-    totalAmount: dbl(),
-    currencyCode: str(),
-    placedAt: ts(),
-    isSettled: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    schemeEntryId: str(),
+    schemeCode: str(),
+    canonicalParentScheme: str(),
+    codebookDigest: str(),
+    revisionLabel: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const objSellerPayout = defineObject({
-  apiName: "SellerPayout",
-  displayName: "Seller Payout",
-  pluralDisplayName: "Seller Payouts",
-  description: "An individual payout allocation to a single seller derived from a marketplace order split.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
+export const objMarketplaceSettlementConceptNode = defineObject({
+  apiName: "MarketplaceSettlementConceptNode",
+  displayName: "MARKETPLACE-SETTLEMENT Concept Node",
+  pluralDisplayName: "MARKETPLACE-SETTLEMENT Concept Nodes",
+  description: "Deterministic classification node implementing oac.ContentAddressedArtifact.",
+  primaryKeyPropertyApiName: "conceptNodeId",
+  titlePropertyApiName: "conceptNodeId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    entityId: str(),
-    sellerId: str(),
-    payoutAmount: dbl(),
-    commissionRate: dbl(),
-    computedAt: ts(),
-    isReleased: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    conceptNodeId: str(),
+    classificationCode: str(),
+    canonicalLabel: str(),
+    hierarchyDepth: int(),
+    parentConceptCode: str(),
+    schemeEntryId: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const objSettlementPhase = defineObject({
-  apiName: "SettlementPhase",
-  displayName: "Settlement Phase",
-  pluralDisplayName: "Settlement Phases",
-  description: "A named stage in the settlement lifecycle (e.g., allocation, review, release) governed by the SettlementGovernor.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
+export const objMarketplaceSettlementCrosswalkEdge = defineObject({
+  apiName: "MarketplaceSettlementCrosswalkEdge",
+  displayName: "MARKETPLACE-SETTLEMENT Crosswalk Edge",
+  pluralDisplayName: "MARKETPLACE-SETTLEMENT Crosswalk Edges",
+  description: "Deterministic typed crosswalk link connecting MARKETPLACE-SETTLEMENT concepts to external registries.",
+  primaryKeyPropertyApiName: "crosswalkEdgeId",
+  titlePropertyApiName: "crosswalkEdgeId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    entityId: str(),
-    phaseName: str(),
-    startedAt: ts(),
-    completedAt: ts(),
-    isActive: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    crosswalkEdgeId: str(),
+    targetSchemeCode: str(),
+    targetConceptCode: str(),
+    mappingRelation: str(),
+    conceptNodeId: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const objSettlementRail = defineObject({
-  apiName: "SettlementRail",
-  displayName: "Settlement Rail",
-  pluralDisplayName: "Settlement Rails",
-  description: "An adapter or channel through which payout instructions are routed to downstream payment systems.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
+export const objMarketplaceSettlementReceipt = defineObject({
+  apiName: "MarketplaceSettlementReceipt",
+  displayName: "MARKETPLACE-SETTLEMENT Yataverse Receipt",
+  pluralDisplayName: "MARKETPLACE-SETTLEMENT Yataverse Receipts",
+  description: "Content-addressed CARv2 / B2 persistence receipt for MARKETPLACE-SETTLEMENT.",
+  primaryKeyPropertyApiName: "receiptId",
+  titlePropertyApiName: "receiptId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    entityId: str(),
-    railName: str(),
-    endpointUrl: str(),
-    isEnabled: bool(),
-    lastHealthCheck: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    receiptId: str(),
+    rootCid: str(),
+    storageBackend: str(),
+    verifiedAt: ts(),
+    schemeEntryId: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const objSettlementAdvisor = defineObject({
-  apiName: "SettlementAdvisor",
-  displayName: "Settlement Advisor",
-  pluralDisplayName: "Settlement Advisors",
-  description: "The LangGraph StateGraph node that computes allocation logic and proposes payout splits.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    advisorVersion: str(),
-    lastRunAt: ts(),
-    isOperational: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objSettlementGovernor = defineObject({
-  apiName: "SettlementGovernor",
-  displayName: "Settlement Governor",
-  pluralDisplayName: "Settlement Governors",
-  description: "The LangGraph StateGraph node that governs phase transitions and enforces settlement invariants.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    governorVersion: str(),
-    lastDecisionAt: ts(),
-    isEnforcing: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const linkOrderContainsPayout = defineLink({
-  apiName: "orderContainsPayout",
+export const linkSchemeToConceptNodes = defineLink({
+  apiName: "schemeToConceptNodes",
   one: {
-    object: objMarketplaceOrder,
+    object: objMarketplaceSettlementSchemeEntry,
     metadata: {
-      apiName: "payouts",
-      displayName: "payouts",
-      pluralDisplayName: "payouts",
+      apiName: "conceptNodes",
+      displayName: "conceptNodes",
+      pluralDisplayName: "conceptNodes",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objSellerPayout,
+    object: objMarketplaceSettlementConceptNode,
     metadata: {
-      apiName: "order",
-      displayName: "order",
-      pluralDisplayName: "order",
+      apiName: "schemeEntry",
+      displayName: "schemeEntry",
+      pluralDisplayName: "schemeEntry",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "entityId",
+  manyForeignKeyProperty: "schemeEntryId",
 });
 
-export const linkPayoutRoutesViaRail = defineLink({
-  apiName: "payoutRoutesViaRail",
+export const linkConceptToCrosswalkEdges = defineLink({
+  apiName: "conceptToCrosswalkEdges",
   one: {
-    object: objSellerPayout,
+    object: objMarketplaceSettlementConceptNode,
     metadata: {
-      apiName: "routedRails",
-      displayName: "routedRails",
-      pluralDisplayName: "routedRails",
+      apiName: "crosswalkEdges",
+      displayName: "crosswalkEdges",
+      pluralDisplayName: "crosswalkEdges",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objSettlementRail,
+    object: objMarketplaceSettlementCrosswalkEdge,
     metadata: {
-      apiName: "payout",
-      displayName: "payout",
-      pluralDisplayName: "payout",
+      apiName: "sourceConcept",
+      displayName: "sourceConcept",
+      pluralDisplayName: "sourceConcept",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "entityId",
+  manyForeignKeyProperty: "conceptNodeId",
 });
 
-export const linkGovernorOverseesPhase = defineLink({
-  apiName: "governorOverseesPhase",
+export const linkSchemeToReceipts = defineLink({
+  apiName: "schemeToReceipts",
   one: {
-    object: objSettlementGovernor,
+    object: objMarketplaceSettlementSchemeEntry,
     metadata: {
-      apiName: "overseenPhases",
-      displayName: "overseenPhases",
-      pluralDisplayName: "overseenPhases",
+      apiName: "persistenceReceipts",
+      displayName: "persistenceReceipts",
+      pluralDisplayName: "persistenceReceipts",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objSettlementPhase,
+    object: objMarketplaceSettlementReceipt,
     metadata: {
-      apiName: "governor",
-      displayName: "governor",
-      pluralDisplayName: "governor",
+      apiName: "schemeEntry",
+      displayName: "schemeEntry",
+      pluralDisplayName: "schemeEntry",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "entityId",
+  manyForeignKeyProperty: "schemeEntryId",
 });
 
-export const linkAdvisorProposesForOrder = defineLink({
-  apiName: "advisorProposesForOrder",
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "marketplaceSettlementToRepositoryAnchor",
   one: {
-    object: objSettlementAdvisor,
+    object: extRepositoryAnchor as unknown as ObjectType,
     metadata: {
-      apiName: "proposedOrders",
-      displayName: "proposedOrders",
-      pluralDisplayName: "proposedOrders",
+      apiName: "marketplaceSettlementGovernedRecords",
+      displayName: "marketplaceSettlementGovernedRecords",
+      pluralDisplayName: "marketplaceSettlementGovernedRecords",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objMarketplaceOrder,
+    object: objMarketplaceSettlementSchemeEntry,
     metadata: {
-      apiName: "advisor",
-      displayName: "advisor",
-      pluralDisplayName: "advisor",
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "entityId",
+  manyForeignKeyProperty: "repositoryAnchorId",
 });
 
-export const linkPhaseContainsPayout = defineLink({
-  apiName: "phaseContainsPayout",
+export const linkToCanonicalParent = defineLink({
+  apiName: "marketplaceSettlementToCanonicalParent",
   one: {
-    object: objSettlementPhase,
+    object: extCanonicalParent as unknown as ObjectType,
     metadata: {
-      apiName: "payouts",
-      displayName: "payouts",
-      pluralDisplayName: "payouts",
+      apiName: "marketplaceSettlementSchemeItems",
+      displayName: "marketplaceSettlementSchemeItems",
+      pluralDisplayName: "marketplaceSettlementSchemeItems",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objSellerPayout,
+    object: objMarketplaceSettlementSchemeEntry,
     metadata: {
-      apiName: "phase",
-      displayName: "phase",
-      pluralDisplayName: "phase",
+      apiName: "canonicalScheme",
+      displayName: "canonicalScheme",
+      pluralDisplayName: "canonicalScheme",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "entityId",
+  manyForeignKeyProperty: "canonicalTargetId",
 });
 
-export const actionComputePayoutAllocation = defineCreateObjectAction({
-  objectType: objSellerPayout,
-  apiName: "compute-payout-allocation",
-  displayName: "Compute Payout Allocation",
-  description: "Trigger the SettlementAdvisor to compute a payout split for a marketplace order across all sellers.",
+export const actionConfirmTaxonomyScheme = defineCreateObjectAction({
+  objectType: objMarketplaceSettlementSchemeEntry,
+  apiName: "confirm-taxonomy-scheme",
+  displayName: "Confirm Taxonomy Scheme",
+  description: "Confirm MARKETPLACE-SETTLEMENT scheme linkage to itonami .kotoba with VALIDATE_ONLY dry-run.",
   status: "active",
   parameterConfiguration: {
-    entityId: reqStr(),
-    sellerId: reqStr(),
-    payoutAmount: reqDbl(),
-    commissionRate: reqDbl(),
+    schemeEntryId: reqStr(),
+    schemeCode: reqStr(),
+    canonicalParentScheme: reqStr(),
+    codebookDigest: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -352,17 +363,17 @@ export const actionComputePayoutAllocation = defineCreateObjectAction({
   },
 });
 
-export const actionAdvanceSettlementPhase = defineCreateObjectAction({
-  objectType: objSettlementPhase,
-  apiName: "advance-settlement-phase",
-  displayName: "Advance Settlement Phase",
-  description: "Request the SettlementGovernor to transition the current settlement phase to the next stage.",
+export const actionRegisterConceptNode = defineCreateObjectAction({
+  objectType: objMarketplaceSettlementConceptNode,
+  apiName: "register-concept-node",
+  displayName: "Register Concept Node",
+  description: "Deterministically register a MARKETPLACE-SETTLEMENT concept node from the official codebook.",
   status: "active",
   parameterConfiguration: {
-    entityId: reqStr(),
-    phaseName: reqStr(),
-    startedAt: reqTs(),
-    completedAt: reqTs(),
+    conceptNodeId: reqStr(),
+    classificationCode: reqStr(),
+    canonicalLabel: reqStr(),
+    hierarchyDepth: reqInt(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -371,55 +382,17 @@ export const actionAdvanceSettlementPhase = defineCreateObjectAction({
   },
 });
 
-export const actionReleaseSellerPayout = defineCreateObjectAction({
-  objectType: objSellerPayout,
-  apiName: "release-seller-payout",
-  displayName: "Release Seller Payout",
-  description: "Mark a computed payout as released for downstream payment rail execution.",
+export const actionRecordCrosswalkEdge = defineCreateObjectAction({
+  objectType: objMarketplaceSettlementCrosswalkEdge,
+  apiName: "record-crosswalk-edge",
+  displayName: "Record Crosswalk Edge",
+  description: "Record a verified crosswalk edge from MARKETPLACE-SETTLEMENT.",
   status: "active",
   parameterConfiguration: {
-    entityId: reqStr(),
-    sellerId: reqStr(),
-    payoutAmount: reqDbl(),
-    commissionRate: reqDbl(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionRegisterSettlementRail = defineCreateObjectAction({
-  objectType: objSettlementRail,
-  apiName: "register-settlement-rail",
-  displayName: "Register Settlement Rail",
-  description: "Register a new settlement rail adapter endpoint for routing payout instructions.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    railName: reqStr(),
-    endpointUrl: reqStr(),
-    isEnabled: reqBool(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionActivateSettlementGovernor = defineCreateObjectAction({
-  objectType: objSettlementGovernor,
-  apiName: "activate-settlement-governor",
-  displayName: "Activate Settlement Governor",
-  description: "Enable the SettlementGovernor to begin enforcing settlement invariants on active phases.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    governorVersion: reqStr(),
-    lastDecisionAt: reqTs(),
-    isEnforcing: reqBool(),
+    crosswalkEdgeId: reqStr(),
+    targetSchemeCode: reqStr(),
+    targetConceptCode: reqStr(),
+    mappingRelation: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),

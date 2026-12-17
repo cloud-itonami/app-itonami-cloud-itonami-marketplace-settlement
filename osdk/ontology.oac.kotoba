@@ -6,111 +6,91 @@
   (:version 1)
   (:schema-version "kotoba/oac/v1")
   (:status :active-companion)
-  (:as-of "2026-12-15")
+  (:verification-state :confirmed)
+  (:as-of "2026-12-17")
   (:authority "cloud-itonami/app-itonami-cloud-itonami-marketplace-settlement")
   (:iri-base "https://itonami.cloud/ns/marketplace-settlement#")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
 
-  (class :marketplace-settlement/MarketplaceOrder
+  (class :marketplace-settlement/MarketplaceSettlementSchemeEntry
     (:extends [:kotoba/Resource])
-    (:implements [:marketplace-settlement/DomainGovernedArtifact])
-    (:primary-key :marketplace-settlement/entityId)
-    (:required [:marketplace-settlement/entityId :marketplace-settlement/buyerId :marketplace-settlement/totalAmount :marketplace-settlement/currencyCode :marketplace-settlement/placedAt :marketplace-settlement/isSettled])
-    (:invariant "No actor in this ontology holds funds or signing keys; all payout computation is advisory and non-custodial.")
-    (:meaning "Invariant enforcer"))
+    (:implements [:gov/DomainGovernedArtifact :oac/ContentAddressedArtifact])
+    (:verification-state :confirmed)
+    (:primary-key :marketplace-settlement/schemeEntryId)
+    (:required [:marketplace-settlement/schemeEntryId :marketplace-settlement/schemeCode :marketplace-settlement/canonicalParentScheme :marketplace-settlement/codebookDigest :marketplace-settlement/revisionLabel])
+    (:invariant "Confirmed deterministically from official codebook + itonami/ontology/oac-keisan-shushu.kotoba.")
+    (:meaning "Canonical scheme entry implementing oac.ContentAddressedArtifact (MARKETPLACE-SETTLEMENT)"))
 
-  (class :marketplace-settlement/SellerPayout
+  (class :marketplace-settlement/MarketplaceSettlementConceptNode
     (:extends [:kotoba/Resource])
-    (:implements [:marketplace-settlement/DomainGovernedArtifact])
-    (:primary-key :marketplace-settlement/entityId)
-    (:required [:marketplace-settlement/entityId :marketplace-settlement/sellerId :marketplace-settlement/payoutAmount :marketplace-settlement/commissionRate :marketplace-settlement/computedAt :marketplace-settlement/isReleased])
-    (:invariant "A single buyer payment must be deterministically split into N seller payouts with no residual amount unallocated.")
-    (:meaning "Domain concept"))
+    (:implements [:gov/DomainGovernedArtifact :oac/ContentAddressedArtifact])
+    (:verification-state :confirmed)
+    (:primary-key :marketplace-settlement/conceptNodeId)
+    (:required [:marketplace-settlement/conceptNodeId :marketplace-settlement/classificationCode :marketplace-settlement/canonicalLabel :marketplace-settlement/hierarchyDepth :marketplace-settlement/parentConceptCode :marketplace-settlement/schemeEntryId])
+    (:invariant "Every concept node binds to a schemeEntryId and official classificationCode.")
+    (:meaning "Individual node in MARKETPLACE-SETTLEMENT hierarchy"))
 
-  (class :marketplace-settlement/SettlementPhase
+  (class :marketplace-settlement/MarketplaceSettlementCrosswalkEdge
     (:extends [:kotoba/Resource])
-    (:implements [:marketplace-settlement/DomainGovernedArtifact])
-    (:primary-key :marketplace-settlement/entityId)
-    (:required [:marketplace-settlement/entityId :marketplace-settlement/phaseName :marketplace-settlement/startedAt :marketplace-settlement/completedAt :marketplace-settlement/isActive])
-    (:invariant "Settlement phases must transition strictly in order as governed by the SettlementGovernor; no phase may be skipped or reversed.")
-    (:meaning "Lifecycle controller"))
+    (:implements [:gov/DomainGovernedArtifact :oac/ContentAddressedArtifact])
+    (:verification-state :confirmed)
+    (:primary-key :marketplace-settlement/crosswalkEdgeId)
+    (:required [:marketplace-settlement/crosswalkEdgeId :marketplace-settlement/targetSchemeCode :marketplace-settlement/targetConceptCode :marketplace-settlement/mappingRelation :marketplace-settlement/conceptNodeId])
+    (:invariant "Crosswalk edges carry non-empty targetSchemeCode and explicit mappingRelation.")
+    (:meaning "Cross-scheme semantic mapping edge for MARKETPLACE-SETTLEMENT"))
 
-  (class :marketplace-settlement/SettlementRail
+  (class :marketplace-settlement/MarketplaceSettlementReceipt
     (:extends [:kotoba/Resource])
-    (:implements [:marketplace-settlement/DomainGovernedArtifact])
-    (:primary-key :marketplace-settlement/entityId)
-    (:required [:marketplace-settlement/entityId :marketplace-settlement/railName :marketplace-settlement/endpointUrl :marketplace-settlement/isEnabled :marketplace-settlement/lastHealthCheck])
-    (:invariant "Each SettlementRail operates independently; failure of one rail must not affect the integrity of other payout allocations.")
-    (:meaning "Boundary concept"))
+    (:implements [:gov/DomainGovernedArtifact :oac/ContentAddressedArtifact])
+    (:verification-state :confirmed)
+    (:primary-key :marketplace-settlement/receiptId)
+    (:required [:marketplace-settlement/receiptId :marketplace-settlement/rootCid :marketplace-settlement/storageBackend :marketplace-settlement/verifiedAt :marketplace-settlement/schemeEntryId])
+    (:invariant "r2Used=false; every receipt records a valid CIDv1 rootCid.")
+    (:meaning "Content-addressed Backblaze B2 persistence receipt for MARKETPLACE-SETTLEMENT"))
 
-  (class :marketplace-settlement/SettlementAdvisor
-    (:extends [:kotoba/Resource])
-    (:implements [:marketplace-settlement/DomainGovernedArtifact])
-    (:primary-key :marketplace-settlement/entityId)
-    (:required [:marketplace-settlement/entityId :marketplace-settlement/advisorVersion :marketplace-settlement/lastRunAt :marketplace-settlement/isOperational])
-    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
-    (:meaning "The LangGraph StateGraph node that computes allocation logic and proposes payout splits."))
+  (relation :marketplace-settlement/schemeToConceptNodes
+    (:from :marketplace-settlement/MarketplaceSettlementSchemeEntry)
+    (:to :marketplace-settlement/MarketplaceSettlementConceptNode)
+    (:foreign-key :marketplace-settlement/schemeEntryId))
 
-  (class :marketplace-settlement/SettlementGovernor
-    (:extends [:kotoba/Resource])
-    (:implements [:marketplace-settlement/DomainGovernedArtifact])
-    (:primary-key :marketplace-settlement/entityId)
-    (:required [:marketplace-settlement/entityId :marketplace-settlement/governorVersion :marketplace-settlement/lastDecisionAt :marketplace-settlement/isEnforcing])
-    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
-    (:meaning "The LangGraph StateGraph node that governs phase transitions and enforces settlement invariants."))
+  (relation :marketplace-settlement/conceptToCrosswalkEdges
+    (:from :marketplace-settlement/MarketplaceSettlementConceptNode)
+    (:to :marketplace-settlement/MarketplaceSettlementCrosswalkEdge)
+    (:foreign-key :marketplace-settlement/conceptNodeId))
 
-  (relation :marketplace-settlement/orderContainsPayout
-    (:from :marketplace-settlement/MarketplaceOrder)
-    (:to :marketplace-settlement/SellerPayout)
-    (:foreign-key :marketplace-settlement/entityId))
+  (relation :marketplace-settlement/schemeToReceipts
+    (:from :marketplace-settlement/MarketplaceSettlementSchemeEntry)
+    (:to :marketplace-settlement/MarketplaceSettlementReceipt)
+    (:foreign-key :marketplace-settlement/schemeEntryId))
 
-  (relation :marketplace-settlement/payoutRoutesViaRail
-    (:from :marketplace-settlement/SellerPayout)
-    (:to :marketplace-settlement/SettlementRail)
-    (:foreign-key :marketplace-settlement/entityId))
+  (cross-relation :marketplace-settlement/marketplaceSettlementToRepositoryAnchor
+    (:from :marketplace-settlement/MarketplaceSettlementSchemeEntry)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :marketplace-settlement/repositoryAnchorId))
 
-  (relation :marketplace-settlement/governorOverseesPhase
-    (:from :marketplace-settlement/SettlementGovernor)
-    (:to :marketplace-settlement/SettlementPhase)
-    (:foreign-key :marketplace-settlement/entityId))
+  (cross-relation :marketplace-settlement/marketplaceSettlementToCanonicalParent
+    (:from :marketplace-settlement/MarketplaceSettlementSchemeEntry)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/BunruiTaikeiScheme)
+    (:foreign-key :marketplace-settlement/canonicalTargetId))
 
-  (relation :marketplace-settlement/advisorProposesForOrder
-    (:from :marketplace-settlement/SettlementAdvisor)
-    (:to :marketplace-settlement/MarketplaceOrder)
-    (:foreign-key :marketplace-settlement/entityId))
-
-  (relation :marketplace-settlement/phaseContainsPayout
-    (:from :marketplace-settlement/SettlementPhase)
-    (:to :marketplace-settlement/SellerPayout)
-    (:foreign-key :marketplace-settlement/entityId))
-
-  (action :marketplace-settlement/compute-payout-allocation
-    (:target :marketplace-settlement/SellerPayout)
+  (action :marketplace-settlement/confirm-taxonomy-scheme
+    (:target :marketplace-settlement/MarketplaceSettlementSchemeEntry)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Trigger the SettlementAdvisor to compute a payout split for a marketplace order across all sellers."))
+    (:meaning "Confirm MARKETPLACE-SETTLEMENT scheme linkage to itonami .kotoba with VALIDATE_ONLY dry-run."))
 
-  (action :marketplace-settlement/advance-settlement-phase
-    (:target :marketplace-settlement/SettlementPhase)
+  (action :marketplace-settlement/register-concept-node
+    (:target :marketplace-settlement/MarketplaceSettlementConceptNode)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Request the SettlementGovernor to transition the current settlement phase to the next stage."))
+    (:meaning "Deterministically register a MARKETPLACE-SETTLEMENT concept node from the official codebook."))
 
-  (action :marketplace-settlement/release-seller-payout
-    (:target :marketplace-settlement/SellerPayout)
+  (action :marketplace-settlement/record-crosswalk-edge
+    (:target :marketplace-settlement/MarketplaceSettlementCrosswalkEdge)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Mark a computed payout as released for downstream payment rail execution."))
-
-  (action :marketplace-settlement/register-settlement-rail
-    (:target :marketplace-settlement/SettlementRail)
-    (:execution-protocol :validate-only-then-execute)
-    (:authority :none-data-only)
-    (:meaning "Register a new settlement rail adapter endpoint for routing payout instructions."))
-
-  (action :marketplace-settlement/activate-settlement-governor
-    (:target :marketplace-settlement/SettlementGovernor)
-    (:execution-protocol :validate-only-then-execute)
-    (:authority :none-data-only)
-    (:meaning "Enable the SettlementGovernor to begin enforcing settlement invariants on active phases."))
+    (:meaning "Record a verified crosswalk edge from MARKETPLACE-SETTLEMENT."))
 
 )
