@@ -1,16 +1,43 @@
 {
   "actionTypes": {
-    "activate-settlement-governor": {
-      "apiName": "activate-settlement-governor",
-      "description": "Enable the SettlementGovernor to begin enforcing settlement invariants on active phases.",
-      "displayName": "Activate Settlement Governor",
+    "confirm-taxonomy-scheme": {
+      "apiName": "confirm-taxonomy-scheme",
+      "description": "Confirm MARKETPLACE-SETTLEMENT scheme linkage to itonami .kotoba with VALIDATE_ONLY dry-run.",
+      "displayName": "Confirm Taxonomy Scheme",
       "operations": [
         {
-          "objectTypeApiName": "SettlementGovernor",
+          "objectTypeApiName": "MarketplaceSettlementSchemeEntry",
           "type": "createObject"
         }
       ],
       "parameters": {
+        "canonicalParentScheme": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalParentScheme",
+          "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "codebookDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CodebookDigest",
+          "required": true,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -26,15 +53,6 @@
           },
           "description": "",
           "displayName": "EgressPermitted",
-          "required": true,
-          "typeClasses": []
-        },
-        "entityId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -100,30 +118,48 @@
             }
           }
         },
-        "governorVersion": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "GovernorVersion",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "revisionLabel": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RevisionLabel",
+          "required": false,
+          "typeClasses": []
+        },
+        "schemeCode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SchemeCode",
           "required": true,
           "typeClasses": []
         },
-        "isEnforcing": {
+        "schemeEntryId": {
           "dataType": {
-            "type": "boolean"
+            "type": "string"
           },
           "description": "",
-          "displayName": "IsEnforcing",
-          "required": true,
-          "typeClasses": []
-        },
-        "lastDecisionAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "LastDecisionAt",
+          "displayName": "SchemeEntryId",
           "required": true,
           "typeClasses": []
         },
@@ -146,27 +182,36 @@
           "typeClasses": []
         }
       },
-      "rid": "ri.action.activate-settlement-governor",
+      "rid": "ri.action.confirm-taxonomy-scheme",
       "status": "ACTIVE"
     },
-    "advance-settlement-phase": {
-      "apiName": "advance-settlement-phase",
-      "description": "Request the SettlementGovernor to transition the current settlement phase to the next stage.",
-      "displayName": "Advance Settlement Phase",
+    "record-crosswalk-edge": {
+      "apiName": "record-crosswalk-edge",
+      "description": "Record a verified crosswalk edge from MARKETPLACE-SETTLEMENT.",
+      "displayName": "Record Crosswalk Edge",
       "operations": [
         {
-          "objectTypeApiName": "SettlementPhase",
+          "objectTypeApiName": "MarketplaceSettlementCrosswalkEdge",
           "type": "createObject"
         }
       ],
       "parameters": {
-        "completedAt": {
+        "canonicalTargetId": {
           "dataType": {
-            "type": "timestamp"
+            "type": "string"
           },
           "description": "",
-          "displayName": "CompletedAt",
-          "required": true,
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "conceptNodeId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ConceptNodeId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -178,21 +223,21 @@
           "required": true,
           "typeClasses": []
         },
+        "crosswalkEdgeId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CrosswalkEdgeId",
+          "required": true,
+          "typeClasses": []
+        },
         "egressPermitted": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
           "displayName": "EgressPermitted",
-          "required": true,
-          "typeClasses": []
-        },
-        "entityId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -258,30 +303,48 @@
             }
           }
         },
-        "isActive": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsActive",
-          "required": false,
-          "typeClasses": []
-        },
-        "phaseName": {
+        "mappingRelation": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "PhaseName",
+          "displayName": "MappingRelation",
           "required": true,
           "typeClasses": []
         },
-        "startedAt": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "timestamp"
+            "type": "string"
           },
           "description": "",
-          "displayName": "StartedAt",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "targetConceptCode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "TargetConceptCode",
+          "required": true,
+          "typeClasses": []
+        },
+        "targetSchemeCode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "TargetSchemeCode",
           "required": true,
           "typeClasses": []
         },
@@ -304,36 +367,54 @@
           "typeClasses": []
         }
       },
-      "rid": "ri.action.advance-settlement-phase",
+      "rid": "ri.action.record-crosswalk-edge",
       "status": "ACTIVE"
     },
-    "compute-payout-allocation": {
-      "apiName": "compute-payout-allocation",
-      "description": "Trigger the SettlementAdvisor to compute a payout split for a marketplace order across all sellers.",
-      "displayName": "Compute Payout Allocation",
+    "register-concept-node": {
+      "apiName": "register-concept-node",
+      "description": "Deterministically register a MARKETPLACE-SETTLEMENT concept node from the official codebook.",
+      "displayName": "Register Concept Node",
       "operations": [
         {
-          "objectTypeApiName": "SellerPayout",
+          "objectTypeApiName": "MarketplaceSettlementConceptNode",
           "type": "createObject"
         }
       ],
       "parameters": {
-        "commissionRate": {
+        "canonicalLabel": {
           "dataType": {
-            "type": "double"
+            "type": "string"
           },
           "description": "",
-          "displayName": "CommissionRate",
+          "displayName": "CanonicalLabel",
           "required": true,
           "typeClasses": []
         },
-        "computedAt": {
+        "canonicalTargetId": {
           "dataType": {
-            "type": "timestamp"
+            "type": "string"
           },
           "description": "",
-          "displayName": "ComputedAt",
+          "displayName": "CanonicalTargetId",
           "required": false,
+          "typeClasses": []
+        },
+        "classificationCode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ClassificationCode",
+          "required": true,
+          "typeClasses": []
+        },
+        "conceptNodeId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ConceptNodeId",
+          "required": true,
           "typeClasses": []
         },
         "createdAt": {
@@ -351,15 +432,6 @@
           },
           "description": "",
           "displayName": "EgressPermitted",
-          "required": true,
-          "typeClasses": []
-        },
-        "entityId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -425,31 +497,49 @@
             }
           }
         },
-        "isReleased": {
+        "hierarchyDepth": {
           "dataType": {
-            "type": "boolean"
+            "type": "integer"
           },
           "description": "",
-          "displayName": "IsReleased",
-          "required": false,
-          "typeClasses": []
-        },
-        "payoutAmount": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "PayoutAmount",
+          "displayName": "HierarchyDepth",
           "required": true,
           "typeClasses": []
         },
-        "sellerId": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "SellerId",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "parentConceptCode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ParentConceptCode",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "schemeEntryId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SchemeEntryId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -471,448 +561,115 @@
           "typeClasses": []
         }
       },
-      "rid": "ri.action.compute-payout-allocation",
-      "status": "ACTIVE"
-    },
-    "register-settlement-rail": {
-      "apiName": "register-settlement-rail",
-      "description": "Register a new settlement rail adapter endpoint for routing payout instructions.",
-      "displayName": "Register Settlement Rail",
-      "operations": [
-        {
-          "objectTypeApiName": "SettlementRail",
-          "type": "createObject"
-        }
-      ],
-      "parameters": {
-        "createdAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "CreatedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "egressPermitted": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "EgressPermitted",
-          "required": true,
-          "typeClasses": []
-        },
-        "endpointUrl": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "EndpointUrl",
-          "required": true,
-          "typeClasses": []
-        },
-        "entityId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "EntityId",
-          "required": true,
-          "typeClasses": []
-        },
-        "executionMode": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ExecutionMode",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "VALIDATE_ONLY",
-                    "value": "VALIDATE_ONLY"
-                  },
-                  {
-                    "displayName": "VALIDATE_AND_EXECUTE",
-                    "value": "VALIDATE_AND_EXECUTE"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "governanceStatus": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "GovernanceStatus",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "admitted",
-                    "value": "admitted"
-                  },
-                  {
-                    "displayName": "passed",
-                    "value": "passed"
-                  },
-                  {
-                    "displayName": "recorded",
-                    "value": "recorded"
-                  },
-                  {
-                    "displayName": "blocked",
-                    "value": "blocked"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "isEnabled": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsEnabled",
-          "required": true,
-          "typeClasses": []
-        },
-        "lastHealthCheck": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "LastHealthCheck",
-          "required": false,
-          "typeClasses": []
-        },
-        "railName": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "RailName",
-          "required": true,
-          "typeClasses": []
-        },
-        "updatedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "UpdatedAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "validationDigest": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ValidationDigest",
-          "required": true,
-          "typeClasses": []
-        }
-      },
-      "rid": "ri.action.register-settlement-rail",
-      "status": "ACTIVE"
-    },
-    "release-seller-payout": {
-      "apiName": "release-seller-payout",
-      "description": "Mark a computed payout as released for downstream payment rail execution.",
-      "displayName": "Release Seller Payout",
-      "operations": [
-        {
-          "objectTypeApiName": "SellerPayout",
-          "type": "createObject"
-        }
-      ],
-      "parameters": {
-        "commissionRate": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "CommissionRate",
-          "required": true,
-          "typeClasses": []
-        },
-        "computedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "ComputedAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "createdAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "CreatedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "egressPermitted": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "EgressPermitted",
-          "required": true,
-          "typeClasses": []
-        },
-        "entityId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "EntityId",
-          "required": true,
-          "typeClasses": []
-        },
-        "executionMode": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ExecutionMode",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "VALIDATE_ONLY",
-                    "value": "VALIDATE_ONLY"
-                  },
-                  {
-                    "displayName": "VALIDATE_AND_EXECUTE",
-                    "value": "VALIDATE_AND_EXECUTE"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "governanceStatus": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "GovernanceStatus",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "admitted",
-                    "value": "admitted"
-                  },
-                  {
-                    "displayName": "passed",
-                    "value": "passed"
-                  },
-                  {
-                    "displayName": "recorded",
-                    "value": "recorded"
-                  },
-                  {
-                    "displayName": "blocked",
-                    "value": "blocked"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "isReleased": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsReleased",
-          "required": false,
-          "typeClasses": []
-        },
-        "payoutAmount": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "PayoutAmount",
-          "required": true,
-          "typeClasses": []
-        },
-        "sellerId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "SellerId",
-          "required": true,
-          "typeClasses": []
-        },
-        "updatedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "UpdatedAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "validationDigest": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ValidationDigest",
-          "required": true,
-          "typeClasses": []
-        }
-      },
-      "rid": "ri.action.release-seller-payout",
+      "rid": "ri.action.register-concept-node",
       "status": "ACTIVE"
     }
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-cloud-itonami-marketplace-settlement under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
-    "MarketplaceOrder": {
+    "MarketplaceSettlementConceptNode": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -921,43 +678,79 @@
       },
       "linkTypes": [
         {
-          "apiName": "payouts",
-          "cardinality": "MANY",
-          "displayName": "payouts",
-          "linkTypeRid": "ri.MarketplaceOrder.order-contains-payout.SellerPayout",
-          "objectTypeApiName": "SellerPayout",
+          "apiName": "schemeEntry",
+          "cardinality": "ONE",
+          "displayName": "schemeEntry",
+          "foreignKeyPropertyApiName": "schemeEntryId",
+          "linkTypeRid": "ri.MarketplaceSettlementSchemeEntry.scheme-to-concept-nodes.MarketplaceSettlementConceptNode",
+          "objectTypeApiName": "MarketplaceSettlementSchemeEntry",
           "status": "ACTIVE"
         },
         {
-          "apiName": "advisor",
-          "cardinality": "ONE",
-          "displayName": "advisor",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.SettlementAdvisor.advisor-proposes-for-order.MarketplaceOrder",
-          "objectTypeApiName": "SettlementAdvisor",
+          "apiName": "crosswalkEdges",
+          "cardinality": "MANY",
+          "displayName": "crosswalkEdges",
+          "linkTypeRid": "ri.MarketplaceSettlementConceptNode.concept-to-crosswalk-edges.MarketplaceSettlementCrosswalkEdge",
+          "objectTypeApiName": "MarketplaceSettlementCrosswalkEdge",
           "status": "ACTIVE"
         }
       ],
       "objectType": {
         "aliases": [],
-        "apiName": "MarketplaceOrder",
+        "apiName": "MarketplaceSettlementConceptNode",
         "datasources": [],
-        "description": "A buyer basket containing line items belonging to different sellers, requiring multi-party settlement.",
-        "displayName": "Marketplace Order",
+        "description": "Deterministic classification node implementing oac.ContentAddressedArtifact.",
+        "displayName": "MARKETPLACE-SETTLEMENT Concept Node",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "entityId",
+        "primaryKey": "conceptNodeId",
         "properties": {
-          "buyerId": {
+          "canonicalLabel": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "BuyerId",
-            "rid": "ri.MarketplaceOrder.buyerId",
+            "displayName": "CanonicalLabel",
+            "rid": "ri.MarketplaceSettlementConceptNode.canonicalLabel",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.MarketplaceSettlementConceptNode.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "classificationCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ClassificationCode",
+            "rid": "ri.MarketplaceSettlementConceptNode.classificationCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "conceptNodeId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ConceptNodeId",
+            "rid": "ri.MarketplaceSettlementConceptNode.conceptNodeId",
             "status": {
               "type": "active"
             },
@@ -969,19 +762,7 @@
               "type": "timestamp"
             },
             "displayName": "CreatedAt",
-            "rid": "ri.MarketplaceOrder.createdAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "currencyCode": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "CurrencyCode",
-            "rid": "ri.MarketplaceOrder.currencyCode",
+            "rid": "ri.MarketplaceSettlementConceptNode.createdAt",
             "status": {
               "type": "active"
             },
@@ -993,19 +774,7 @@
               "type": "boolean"
             },
             "displayName": "EgressPermitted",
-            "rid": "ri.MarketplaceOrder.egressPermitted",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "entityId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "EntityId",
-            "rid": "ri.MarketplaceOrder.entityId",
+            "rid": "ri.MarketplaceSettlementConceptNode.egressPermitted",
             "status": {
               "type": "active"
             },
@@ -1017,7 +786,7 @@
               "type": "string"
             },
             "displayName": "ExecutionMode",
-            "rid": "ri.MarketplaceOrder.executionMode",
+            "rid": "ri.MarketplaceSettlementConceptNode.executionMode",
             "status": {
               "type": "active"
             },
@@ -1029,43 +798,67 @@
               "type": "string"
             },
             "displayName": "GovernanceStatus",
-            "rid": "ri.MarketplaceOrder.governanceStatus",
+            "rid": "ri.MarketplaceSettlementConceptNode.governanceStatus",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isSettled": {
+          "hierarchyDepth": {
             "dataType": {
-              "type": "boolean"
+              "type": "integer"
             },
-            "displayName": "IsSettled",
-            "rid": "ri.MarketplaceOrder.isSettled",
+            "displayName": "HierarchyDepth",
+            "rid": "ri.MarketplaceSettlementConceptNode.hierarchyDepth",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "placedAt": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "PlacedAt",
-            "rid": "ri.MarketplaceOrder.placedAt",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.MarketplaceSettlementConceptNode.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "totalAmount": {
+          "parentConceptCode": {
             "dataType": {
-              "type": "double"
+              "type": "string"
             },
-            "displayName": "TotalAmount",
-            "rid": "ri.MarketplaceOrder.totalAmount",
+            "displayName": "ParentConceptCode",
+            "rid": "ri.MarketplaceSettlementConceptNode.parentConceptCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.MarketplaceSettlementConceptNode.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "schemeEntryId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SchemeEntryId",
+            "rid": "ri.MarketplaceSettlementConceptNode.schemeEntryId",
             "status": {
               "type": "active"
             },
@@ -1077,7 +870,7 @@
               "type": "timestamp"
             },
             "displayName": "UpdatedAt",
-            "rid": "ri.MarketplaceOrder.updatedAt",
+            "rid": "ri.MarketplaceSettlementConceptNode.updatedAt",
             "status": {
               "type": "active"
             },
@@ -1089,7 +882,7 @@
               "type": "string"
             },
             "displayName": "ValidationDigest",
-            "rid": "ri.MarketplaceOrder.validationDigest",
+            "rid": "ri.MarketplaceSettlementConceptNode.validationDigest",
             "status": {
               "type": "active"
             },
@@ -1097,16 +890,16 @@
             "visibility": "NORMAL"
           }
         },
-        "rid": "ri.MarketplaceOrder",
+        "rid": "ri.MarketplaceSettlementConceptNode",
         "status": "ACTIVE",
-        "titleProperty": "entityId"
+        "titleProperty": "conceptNodeId"
       },
       "sharedPropertyTypeMapping": {}
     },
-    "SellerPayout": {
+    "MarketplaceSettlementCrosswalkEdge": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1115,64 +908,47 @@
       },
       "linkTypes": [
         {
-          "apiName": "order",
+          "apiName": "sourceConcept",
           "cardinality": "ONE",
-          "displayName": "order",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.MarketplaceOrder.order-contains-payout.SellerPayout",
-          "objectTypeApiName": "MarketplaceOrder",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "routedRails",
-          "cardinality": "MANY",
-          "displayName": "routedRails",
-          "linkTypeRid": "ri.SellerPayout.payout-routes-via-rail.SettlementRail",
-          "objectTypeApiName": "SettlementRail",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "phase",
-          "cardinality": "ONE",
-          "displayName": "phase",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.SettlementPhase.phase-contains-payout.SellerPayout",
-          "objectTypeApiName": "SettlementPhase",
+          "displayName": "sourceConcept",
+          "foreignKeyPropertyApiName": "conceptNodeId",
+          "linkTypeRid": "ri.MarketplaceSettlementConceptNode.concept-to-crosswalk-edges.MarketplaceSettlementCrosswalkEdge",
+          "objectTypeApiName": "MarketplaceSettlementConceptNode",
           "status": "ACTIVE"
         }
       ],
       "objectType": {
         "aliases": [],
-        "apiName": "SellerPayout",
+        "apiName": "MarketplaceSettlementCrosswalkEdge",
         "datasources": [],
-        "description": "An individual payout allocation to a single seller derived from a marketplace order split.",
-        "displayName": "Seller Payout",
+        "description": "Deterministic typed crosswalk link connecting MARKETPLACE-SETTLEMENT concepts to external registries.",
+        "displayName": "MARKETPLACE-SETTLEMENT Crosswalk Edge",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "entityId",
+        "primaryKey": "crosswalkEdgeId",
         "properties": {
-          "commissionRate": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "double"
+              "type": "string"
             },
-            "displayName": "CommissionRate",
-            "rid": "ri.SellerPayout.commissionRate",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.MarketplaceSettlementCrosswalkEdge.canonicalTargetId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "computedAt": {
+          "conceptNodeId": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "ComputedAt",
-            "rid": "ri.SellerPayout.computedAt",
+            "displayName": "ConceptNodeId",
+            "rid": "ri.MarketplaceSettlementCrosswalkEdge.conceptNodeId",
             "status": {
               "type": "active"
             },
@@ -1184,7 +960,19 @@
               "type": "timestamp"
             },
             "displayName": "CreatedAt",
-            "rid": "ri.SellerPayout.createdAt",
+            "rid": "ri.MarketplaceSettlementCrosswalkEdge.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "crosswalkEdgeId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CrosswalkEdgeId",
+            "rid": "ri.MarketplaceSettlementCrosswalkEdge.crosswalkEdgeId",
             "status": {
               "type": "active"
             },
@@ -1196,19 +984,7 @@
               "type": "boolean"
             },
             "displayName": "EgressPermitted",
-            "rid": "ri.SellerPayout.egressPermitted",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "entityId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "EntityId",
-            "rid": "ri.SellerPayout.entityId",
+            "rid": "ri.MarketplaceSettlementCrosswalkEdge.egressPermitted",
             "status": {
               "type": "active"
             },
@@ -1220,7 +996,7 @@
               "type": "string"
             },
             "displayName": "ExecutionMode",
-            "rid": "ri.SellerPayout.executionMode",
+            "rid": "ri.MarketplaceSettlementCrosswalkEdge.executionMode",
             "status": {
               "type": "active"
             },
@@ -1232,43 +1008,67 @@
               "type": "string"
             },
             "displayName": "GovernanceStatus",
-            "rid": "ri.SellerPayout.governanceStatus",
+            "rid": "ri.MarketplaceSettlementCrosswalkEdge.governanceStatus",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isReleased": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "IsReleased",
-            "rid": "ri.SellerPayout.isReleased",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "payoutAmount": {
-            "dataType": {
-              "type": "double"
-            },
-            "displayName": "PayoutAmount",
-            "rid": "ri.SellerPayout.payoutAmount",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "sellerId": {
+          "mappingRelation": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SellerId",
-            "rid": "ri.SellerPayout.sellerId",
+            "displayName": "MappingRelation",
+            "rid": "ri.MarketplaceSettlementCrosswalkEdge.mappingRelation",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.MarketplaceSettlementCrosswalkEdge.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.MarketplaceSettlementCrosswalkEdge.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "targetConceptCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "TargetConceptCode",
+            "rid": "ri.MarketplaceSettlementCrosswalkEdge.targetConceptCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "targetSchemeCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "TargetSchemeCode",
+            "rid": "ri.MarketplaceSettlementCrosswalkEdge.targetSchemeCode",
             "status": {
               "type": "active"
             },
@@ -1280,7 +1080,7 @@
               "type": "timestamp"
             },
             "displayName": "UpdatedAt",
-            "rid": "ri.SellerPayout.updatedAt",
+            "rid": "ri.MarketplaceSettlementCrosswalkEdge.updatedAt",
             "status": {
               "type": "active"
             },
@@ -1292,7 +1092,7 @@
               "type": "string"
             },
             "displayName": "ValidationDigest",
-            "rid": "ri.SellerPayout.validationDigest",
+            "rid": "ri.MarketplaceSettlementCrosswalkEdge.validationDigest",
             "status": {
               "type": "active"
             },
@@ -1300,16 +1100,16 @@
             "visibility": "NORMAL"
           }
         },
-        "rid": "ri.SellerPayout",
+        "rid": "ri.MarketplaceSettlementCrosswalkEdge",
         "status": "ACTIVE",
-        "titleProperty": "entityId"
+        "titleProperty": "crosswalkEdgeId"
       },
       "sharedPropertyTypeMapping": {}
     },
-    "SettlementAdvisor": {
+    "MarketplaceSettlementReceipt": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1318,365 +1118,35 @@
       },
       "linkTypes": [
         {
-          "apiName": "proposedOrders",
-          "cardinality": "MANY",
-          "displayName": "proposedOrders",
-          "linkTypeRid": "ri.SettlementAdvisor.advisor-proposes-for-order.MarketplaceOrder",
-          "objectTypeApiName": "MarketplaceOrder",
-          "status": "ACTIVE"
-        }
-      ],
-      "objectType": {
-        "aliases": [],
-        "apiName": "SettlementAdvisor",
-        "datasources": [],
-        "description": "The LangGraph StateGraph node that computes allocation logic and proposes payout splits.",
-        "displayName": "Settlement Advisor",
-        "icon": {
-          "color": "#2D72D2",
-          "name": "cube",
-          "type": "blueprint"
-        },
-        "pluralDisplayName": "",
-        "primaryKey": "entityId",
-        "properties": {
-          "advisorVersion": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "AdvisorVersion",
-            "rid": "ri.SettlementAdvisor.advisorVersion",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "createdAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "CreatedAt",
-            "rid": "ri.SettlementAdvisor.createdAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "egressPermitted": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "EgressPermitted",
-            "rid": "ri.SettlementAdvisor.egressPermitted",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "entityId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "EntityId",
-            "rid": "ri.SettlementAdvisor.entityId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "executionMode": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ExecutionMode",
-            "rid": "ri.SettlementAdvisor.executionMode",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "governanceStatus": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "GovernanceStatus",
-            "rid": "ri.SettlementAdvisor.governanceStatus",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "isOperational": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "IsOperational",
-            "rid": "ri.SettlementAdvisor.isOperational",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "lastRunAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "LastRunAt",
-            "rid": "ri.SettlementAdvisor.lastRunAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "updatedAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "UpdatedAt",
-            "rid": "ri.SettlementAdvisor.updatedAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "validationDigest": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ValidationDigest",
-            "rid": "ri.SettlementAdvisor.validationDigest",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          }
-        },
-        "rid": "ri.SettlementAdvisor",
-        "status": "ACTIVE",
-        "titleProperty": "entityId"
-      },
-      "sharedPropertyTypeMapping": {}
-    },
-    "SettlementGovernor": {
-      "implementsInterfaces": [],
-      "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
-          "actionTypes": {},
-          "links": {},
-          "properties": {},
-          "propertiesV2": {}
-        }
-      },
-      "linkTypes": [
-        {
-          "apiName": "overseenPhases",
-          "cardinality": "MANY",
-          "displayName": "overseenPhases",
-          "linkTypeRid": "ri.SettlementGovernor.governor-oversees-phase.SettlementPhase",
-          "objectTypeApiName": "SettlementPhase",
-          "status": "ACTIVE"
-        }
-      ],
-      "objectType": {
-        "aliases": [],
-        "apiName": "SettlementGovernor",
-        "datasources": [],
-        "description": "The LangGraph StateGraph node that governs phase transitions and enforces settlement invariants.",
-        "displayName": "Settlement Governor",
-        "icon": {
-          "color": "#2D72D2",
-          "name": "cube",
-          "type": "blueprint"
-        },
-        "pluralDisplayName": "",
-        "primaryKey": "entityId",
-        "properties": {
-          "createdAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "CreatedAt",
-            "rid": "ri.SettlementGovernor.createdAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "egressPermitted": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "EgressPermitted",
-            "rid": "ri.SettlementGovernor.egressPermitted",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "entityId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "EntityId",
-            "rid": "ri.SettlementGovernor.entityId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "executionMode": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ExecutionMode",
-            "rid": "ri.SettlementGovernor.executionMode",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "governanceStatus": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "GovernanceStatus",
-            "rid": "ri.SettlementGovernor.governanceStatus",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "governorVersion": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "GovernorVersion",
-            "rid": "ri.SettlementGovernor.governorVersion",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "isEnforcing": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "IsEnforcing",
-            "rid": "ri.SettlementGovernor.isEnforcing",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "lastDecisionAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "LastDecisionAt",
-            "rid": "ri.SettlementGovernor.lastDecisionAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "updatedAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "UpdatedAt",
-            "rid": "ri.SettlementGovernor.updatedAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "validationDigest": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ValidationDigest",
-            "rid": "ri.SettlementGovernor.validationDigest",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          }
-        },
-        "rid": "ri.SettlementGovernor",
-        "status": "ACTIVE",
-        "titleProperty": "entityId"
-      },
-      "sharedPropertyTypeMapping": {}
-    },
-    "SettlementPhase": {
-      "implementsInterfaces": [],
-      "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
-          "actionTypes": {},
-          "links": {},
-          "properties": {},
-          "propertiesV2": {}
-        }
-      },
-      "linkTypes": [
-        {
-          "apiName": "governor",
+          "apiName": "schemeEntry",
           "cardinality": "ONE",
-          "displayName": "governor",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.SettlementGovernor.governor-oversees-phase.SettlementPhase",
-          "objectTypeApiName": "SettlementGovernor",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "payouts",
-          "cardinality": "MANY",
-          "displayName": "payouts",
-          "linkTypeRid": "ri.SettlementPhase.phase-contains-payout.SellerPayout",
-          "objectTypeApiName": "SellerPayout",
+          "displayName": "schemeEntry",
+          "foreignKeyPropertyApiName": "schemeEntryId",
+          "linkTypeRid": "ri.MarketplaceSettlementSchemeEntry.scheme-to-receipts.MarketplaceSettlementReceipt",
+          "objectTypeApiName": "MarketplaceSettlementSchemeEntry",
           "status": "ACTIVE"
         }
       ],
       "objectType": {
         "aliases": [],
-        "apiName": "SettlementPhase",
+        "apiName": "MarketplaceSettlementReceipt",
         "datasources": [],
-        "description": "A named stage in the settlement lifecycle (e.g., allocation, review, release) governed by the SettlementGovernor.",
-        "displayName": "Settlement Phase",
+        "description": "Content-addressed CARv2 / B2 persistence receipt for MARKETPLACE-SETTLEMENT.",
+        "displayName": "MARKETPLACE-SETTLEMENT Yataverse Receipt",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "entityId",
+        "primaryKey": "receiptId",
         "properties": {
-          "completedAt": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "CompletedAt",
-            "rid": "ri.SettlementPhase.completedAt",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.MarketplaceSettlementReceipt.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1688,7 +1158,7 @@
               "type": "timestamp"
             },
             "displayName": "CreatedAt",
-            "rid": "ri.SettlementPhase.createdAt",
+            "rid": "ri.MarketplaceSettlementReceipt.createdAt",
             "status": {
               "type": "active"
             },
@@ -1700,19 +1170,7 @@
               "type": "boolean"
             },
             "displayName": "EgressPermitted",
-            "rid": "ri.SettlementPhase.egressPermitted",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "entityId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "EntityId",
-            "rid": "ri.SettlementPhase.entityId",
+            "rid": "ri.MarketplaceSettlementReceipt.egressPermitted",
             "status": {
               "type": "active"
             },
@@ -1724,7 +1182,7 @@
               "type": "string"
             },
             "displayName": "ExecutionMode",
-            "rid": "ri.SettlementPhase.executionMode",
+            "rid": "ri.MarketplaceSettlementReceipt.executionMode",
             "status": {
               "type": "active"
             },
@@ -1736,43 +1194,79 @@
               "type": "string"
             },
             "displayName": "GovernanceStatus",
-            "rid": "ri.SettlementPhase.governanceStatus",
+            "rid": "ri.MarketplaceSettlementReceipt.governanceStatus",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isActive": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "IsActive",
-            "rid": "ri.SettlementPhase.isActive",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "phaseName": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "PhaseName",
-            "rid": "ri.SettlementPhase.phaseName",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.MarketplaceSettlementReceipt.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "startedAt": {
+          "receiptId": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "StartedAt",
-            "rid": "ri.SettlementPhase.startedAt",
+            "displayName": "ReceiptId",
+            "rid": "ri.MarketplaceSettlementReceipt.receiptId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.MarketplaceSettlementReceipt.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "rootCid": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RootCid",
+            "rid": "ri.MarketplaceSettlementReceipt.rootCid",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "schemeEntryId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SchemeEntryId",
+            "rid": "ri.MarketplaceSettlementReceipt.schemeEntryId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "storageBackend": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "StorageBackend",
+            "rid": "ri.MarketplaceSettlementReceipt.storageBackend",
             "status": {
               "type": "active"
             },
@@ -1784,7 +1278,7 @@
               "type": "timestamp"
             },
             "displayName": "UpdatedAt",
-            "rid": "ri.SettlementPhase.updatedAt",
+            "rid": "ri.MarketplaceSettlementReceipt.updatedAt",
             "status": {
               "type": "active"
             },
@@ -1796,7 +1290,19 @@
               "type": "string"
             },
             "displayName": "ValidationDigest",
-            "rid": "ri.SettlementPhase.validationDigest",
+            "rid": "ri.MarketplaceSettlementReceipt.validationDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verifiedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "VerifiedAt",
+            "rid": "ri.MarketplaceSettlementReceipt.verifiedAt",
             "status": {
               "type": "active"
             },
@@ -1804,16 +1310,16 @@
             "visibility": "NORMAL"
           }
         },
-        "rid": "ri.SettlementPhase",
+        "rid": "ri.MarketplaceSettlementReceipt",
         "status": "ACTIVE",
-        "titleProperty": "entityId"
+        "titleProperty": "receiptId"
       },
       "sharedPropertyTypeMapping": {}
     },
-    "SettlementRail": {
+    "MarketplaceSettlementSchemeEntry": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1822,35 +1328,96 @@
       },
       "linkTypes": [
         {
-          "apiName": "payout",
+          "apiName": "conceptNodes",
+          "cardinality": "MANY",
+          "displayName": "conceptNodes",
+          "linkTypeRid": "ri.MarketplaceSettlementSchemeEntry.scheme-to-concept-nodes.MarketplaceSettlementConceptNode",
+          "objectTypeApiName": "MarketplaceSettlementConceptNode",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "persistenceReceipts",
+          "cardinality": "MANY",
+          "displayName": "persistenceReceipts",
+          "linkTypeRid": "ri.MarketplaceSettlementSchemeEntry.scheme-to-receipts.MarketplaceSettlementReceipt",
+          "objectTypeApiName": "MarketplaceSettlementReceipt",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
           "cardinality": "ONE",
-          "displayName": "payout",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.SellerPayout.payout-routes-via-rail.SettlementRail",
-          "objectTypeApiName": "SellerPayout",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.marketplace-settlement-to-repository-anchor.MarketplaceSettlementSchemeEntry",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalScheme",
+          "cardinality": "ONE",
+          "displayName": "canonicalScheme",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.BunruiTaikeiScheme.marketplace-settlement-to-canonical-parent.MarketplaceSettlementSchemeEntry",
+          "objectTypeApiName": "oac.BunruiTaikeiScheme",
           "status": "ACTIVE"
         }
       ],
       "objectType": {
         "aliases": [],
-        "apiName": "SettlementRail",
+        "apiName": "MarketplaceSettlementSchemeEntry",
         "datasources": [],
-        "description": "An adapter or channel through which payout instructions are routed to downstream payment systems.",
-        "displayName": "Settlement Rail",
+        "description": "Confirmed canonical scheme entry aligned to oac.BunruiTaikeiScheme (MARKETPLACE-SETTLEMENT).",
+        "displayName": "MARKETPLACE-SETTLEMENT Scheme Entry",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "entityId",
+        "primaryKey": "schemeEntryId",
         "properties": {
+          "canonicalParentScheme": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalParentScheme",
+            "rid": "ri.MarketplaceSettlementSchemeEntry.canonicalParentScheme",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.MarketplaceSettlementSchemeEntry.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "codebookDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CodebookDigest",
+            "rid": "ri.MarketplaceSettlementSchemeEntry.codebookDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
             },
             "displayName": "CreatedAt",
-            "rid": "ri.SettlementRail.createdAt",
+            "rid": "ri.MarketplaceSettlementSchemeEntry.createdAt",
             "status": {
               "type": "active"
             },
@@ -1862,31 +1429,7 @@
               "type": "boolean"
             },
             "displayName": "EgressPermitted",
-            "rid": "ri.SettlementRail.egressPermitted",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "endpointUrl": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "EndpointUrl",
-            "rid": "ri.SettlementRail.endpointUrl",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "entityId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "EntityId",
-            "rid": "ri.SettlementRail.entityId",
+            "rid": "ri.MarketplaceSettlementSchemeEntry.egressPermitted",
             "status": {
               "type": "active"
             },
@@ -1898,7 +1441,7 @@
               "type": "string"
             },
             "displayName": "ExecutionMode",
-            "rid": "ri.SettlementRail.executionMode",
+            "rid": "ri.MarketplaceSettlementSchemeEntry.executionMode",
             "status": {
               "type": "active"
             },
@@ -1910,43 +1453,67 @@
               "type": "string"
             },
             "displayName": "GovernanceStatus",
-            "rid": "ri.SettlementRail.governanceStatus",
+            "rid": "ri.MarketplaceSettlementSchemeEntry.governanceStatus",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isEnabled": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "IsEnabled",
-            "rid": "ri.SettlementRail.isEnabled",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "lastHealthCheck": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "LastHealthCheck",
-            "rid": "ri.SettlementRail.lastHealthCheck",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "railName": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "RailName",
-            "rid": "ri.SettlementRail.railName",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.MarketplaceSettlementSchemeEntry.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.MarketplaceSettlementSchemeEntry.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "revisionLabel": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RevisionLabel",
+            "rid": "ri.MarketplaceSettlementSchemeEntry.revisionLabel",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "schemeCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SchemeCode",
+            "rid": "ri.MarketplaceSettlementSchemeEntry.schemeCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "schemeEntryId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SchemeEntryId",
+            "rid": "ri.MarketplaceSettlementSchemeEntry.schemeEntryId",
             "status": {
               "type": "active"
             },
@@ -1958,7 +1525,7 @@
               "type": "timestamp"
             },
             "displayName": "UpdatedAt",
-            "rid": "ri.SettlementRail.updatedAt",
+            "rid": "ri.MarketplaceSettlementSchemeEntry.updatedAt",
             "status": {
               "type": "active"
             },
@@ -1970,7 +1537,7 @@
               "type": "string"
             },
             "displayName": "ValidationDigest",
-            "rid": "ri.SettlementRail.validationDigest",
+            "rid": "ri.MarketplaceSettlementSchemeEntry.validationDigest",
             "status": {
               "type": "active"
             },
@@ -1978,59 +1545,181 @@
             "visibility": "NORMAL"
           }
         },
-        "rid": "ri.SettlementRail",
+        "rid": "ri.MarketplaceSettlementSchemeEntry",
         "status": "ACTIVE",
-        "titleProperty": "entityId"
+        "titleProperty": "schemeEntryId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "marketplaceSettlementGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "marketplaceSettlementGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.marketplace-settlement-to-repository-anchor.MarketplaceSettlementSchemeEntry",
+          "objectTypeApiName": "MarketplaceSettlementSchemeEntry",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.BunruiTaikeiScheme": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "marketplaceSettlementSchemeItems",
+          "cardinality": "MANY",
+          "displayName": "marketplaceSettlementSchemeItems",
+          "linkTypeRid": "ri.oac.BunruiTaikeiScheme.marketplace-settlement-to-canonical-parent.MarketplaceSettlementSchemeEntry",
+          "objectTypeApiName": "MarketplaceSettlementSchemeEntry",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.BunruiTaikeiScheme",
+        "datasources": [],
+        "displayName": "Bunrui Taikei Scheme",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "schemeId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.BunruiTaikeiScheme.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "schemeId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.BunruiTaikeiScheme.schemeId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.BunruiTaikeiScheme",
+        "status": "ACTIVE",
+        "titleProperty": "schemeId"
       },
       "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiCloudItonamiMarketplaceSet",
-    "description": "Ontology for splitting a single buyer payment into N seller payouts across a multi-vendor marketplace without operator custody.",
-    "displayName": "Federated Marketplace Multi-Seller Settlement",
+    "description": "MARKETPLACE-SETTLEMENT: cloud-itonami-marketplace-settlement",
+    "displayName": "MARKETPLACE-SETTLEMENT Canonical Taxonomy",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-marketpl-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },
